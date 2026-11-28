@@ -151,7 +151,24 @@ ORDER BY ticket_medio DESC;
 -- Recomendação: Google e TikTok trazem volume; Instagram e Indicação trazem pedidos de maior valor.
 
 -- P9. Quantos clientes cadastrados nunca fizeram nenhum pedido? Quem são?
+-- Lista dos clientes:
+SELECT id_cliente,
+       nome,
+       cidade,
+       canal,
+       data_cadastro
+FROM clientes
+WHERE id_cliente NOT IN (SELECT id_cliente FROM pedidos)
+ORDER BY data_cadastro;
 
+-- Quantidade:
+SELECT COUNT(*) AS clientes_sem_pedido
+FROM clientes
+WHERE id_cliente NOT IN (SELECT id_cliente FROM pedidos);
+-- Achado: 8 dos 60 clientes cadastrados (13,3%) nunca fizeram um pedido.
+-- Eles vêm de todos os canais (3 do TikTok, 2 do Instagram, 2 do Google e 1 da Indicação),
+-- e alguns estão cadastrados há mais de um ano.
+-- Recomendação: campanha de reativação para esses clientes (ex.: cupom de primeira compra).
 
 -- P10. Classifique cada cliente pelo total gasto:
 --      'VIP' (10.000 ou mais), 'Regular' (2.000 ou mais), 'Ocasional' (o resto).
