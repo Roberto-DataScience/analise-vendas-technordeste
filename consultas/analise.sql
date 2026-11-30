@@ -173,7 +173,40 @@ WHERE id_cliente NOT IN (SELECT id_cliente FROM pedidos);
 -- P10. Classifique cada cliente pelo total gasto:
 --      'VIP' (10.000 ou mais), 'Regular' (2.000 ou mais), 'Ocasional' (o resto).
 --      Quantos clientes há em cada classificação e quanto cada grupo faturou?
-
+-- P10. Classifique cada cliente pelo total gasto:
+--      'VIP' (10.000 ou mais), 'Regular' (2.000 ou mais), 'Ocasional' (o resto).
+--      Quantos clientes há em cada classificação e quanto cada grupo faturou?
+WITH total_por_cliente AS (
+    SELECT c.id_cliente,
+           SUM(pe.quantidade * pe.preco_unitario) AS total_gasto
+    FROM pedidos AS pe
+    JOIN clientes AS c
+      ON pe.id_cliente = c.id_cliente
+    WHERE pe.status = 'Entregue'
+    GROUP BY c.id_cliente
+),
+clientes_classificados AS (
+    SELECT id_cliente,
+           total_gasto,
+           CASE
+               WHEN total_gasto >= 10000 THEN 'VIP'
+               WHEN total_gasto >= 2000  THEN 'Regular'
+               ELSE 'Ocasional'
+           END AS classificacao
+    FROM total_por_cliente
+)
+SELECT classificacao,
+       COUNT(*) AS qtd_clientes,
+       ROUND(SUM(total_gasto), 2) AS faturamento,
+       ROUND(SUM(total_gasto) * 100.0 / (SELECT SUM(total_gasto) FROM clientes_classificados), 2) AS percentual_faturamento
+FROM clientes_classificados
+GROUP BY classificacao
+ORDER BY faturamento DESC;
+-- Achado: dos 52 clientes que compraram, apenas 7 são VIP (13,5%), mas eles respondem por
+-- 37,48% do faturamento (R$ 103.396,84). Os 30 clientes Regulares trazem 57,97%
+-- e os 15 Ocasionais, só 4,55%.
+-- Recomendação: programa de fidelidade para os VIPs (perder um deles pesa muito no faturamento)
+-- e ações para transformar clientes Ocasionais em Regulares.
 
 -- =====================================================
 -- DESAFIO (opcional)
