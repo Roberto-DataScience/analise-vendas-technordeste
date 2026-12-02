@@ -213,7 +213,41 @@ ORDER BY faturamento DESC;
 -- =====================================================
 
 -- D1. Quais produtos têm faturamento ACIMA da média de faturamento dos produtos?
+WITH faturamento_produto AS (
+    SELECT p.nome_produto,
+           SUM(pe.quantidade * pe.preco_unitario) AS faturamento
+    FROM pedidos AS pe
+    JOIN produtos AS p
+      ON pe.id_produto = p.id_produto
+    WHERE pe.status = 'Entregue'
+    GROUP BY p.nome_produto
+)
+SELECT nome_produto,
+       ROUND(faturamento, 2) AS faturamento
+FROM faturamento_produto
+WHERE faturamento > (SELECT AVG(faturamento) FROM faturamento_produto)
+ORDER BY faturamento DESC;
+-- Achado: a média de faturamento por produto é R$ 18.392,38, e só 5 dos 15 produtos ficam acima dela
+-- (os 3 computadores e os 2 monitores). Esses 5 produtos concentram 66,52% do faturamento:
+-- 1/3 do catálogo gera 2/3 da receita.
 
 
 -- D2. Em uma tabela com uma linha por categoria, mostre o faturamento de cada mês em colunas
 --     (jan, fev, mar, abr, mai, jun). Dica: SUM(CASE WHEN ...).
+-- Obs.: substr(data_pedido, 6, 2) extrai o mês ('01', '02', ...)
+SELECT p.categoria,
+       ROUND(SUM(CASE WHEN substr(pe.data_pedido, 6, 2) = '01' THEN pe.quantidade * pe.preco_unitario ELSE 0 END), 2) AS jan,
+       ROUND(SUM(CASE WHEN substr(pe.data_pedido, 6, 2) = '02' THEN pe.quantidade * pe.preco_unitario ELSE 0 END), 2) AS fev,
+       ROUND(SUM(CASE WHEN substr(pe.data_pedido, 6, 2) = '03' THEN pe.quantidade * pe.preco_unitario ELSE 0 END), 2) AS mar,
+       ROUND(SUM(CASE WHEN substr(pe.data_pedido, 6, 2) = '04' THEN pe.quantidade * pe.preco_unitario ELSE 0 END), 2) AS abr,
+       ROUND(SUM(CASE WHEN substr(pe.data_pedido, 6, 2) = '05' THEN pe.quantidade * pe.preco_unitario ELSE 0 END), 2) AS mai,
+       ROUND(SUM(CASE WHEN substr(pe.data_pedido, 6, 2) = '06' THEN pe.quantidade * pe.preco_unitario ELSE 0 END), 2) AS jun
+FROM pedidos AS pe
+JOIN produtos AS p
+  ON pe.id_produto = p.id_produto
+WHERE pe.status = 'Entregue'
+GROUP BY p.categoria
+ORDER BY p.categoria;
+-- Achado: a hipótese da P3 se confirma. Em maio, Áudio faturou R$ 8.728,98 (mais que o dobro de abril)
+-- e Acessórios teve seu melhor mês (R$ 5.503,79), enquanto Computadores teve seu PIOR mês (R$ 13.257,20).
+-- A troca de produtos caros por presentes mais baratos no Dia das Mães explica o menor ticket médio de maio.
