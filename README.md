@@ -22,7 +22,7 @@ como estamos indo, o que vende mais, o que dá lucro, onde estão os problemas e
 ## 📊 Principais achados
 
 1. **Visão geral:** R$ 275.885,73 faturados em 385 pedidos entregues, com ticket médio de R$ 716,59. 8,33% dos pedidos não geraram receita (cancelados ou devolvidos).
-2. 2. **Sazonalidade:** maio foi o melhor mês (91 pedidos e R$ 54.885,64), mas teve o **menor ticket médio** (R$ 603,14). A análise por categoria confirmou o motivo: no Dia das Mães, as vendas de Áudio mais que dobraram, enquanto Computadores tiveram o pior mês do semestre. Fevereiro foi o mês mais fraco.
+2. **Sazonalidade:** maio foi o melhor mês (91 pedidos e R$ 54.885,64), mas teve o **menor ticket médio** (R$ 603,14). A análise por categoria confirmou o motivo: no Dia das Mães, as vendas de Áudio mais que dobraram, enquanto Computadores tiveram o pior mês do semestre. Fevereiro foi o mês mais fraco.
 3. **Faturar mais ≠ lucrar mais:** Computadores lideram o faturamento (R$ 106.622,95), mas têm a menor margem (17,33%). Periféricos faturam menos da metade e geram o **maior lucro** (R$ 24.144,15).
 4. **Alerta de cancelamento:** o Headset Gamer tem **31,82%** de pedidos cancelados, quase 3 vezes o 2º colocado.
 5. **Geografia:** a Bahia lidera o faturamento, mas Sergipe surpreende em 3º lugar com apenas 8 clientes, concentrado em poucos compradores.
